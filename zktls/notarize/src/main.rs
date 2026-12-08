@@ -58,13 +58,17 @@ async fn main() -> Result<()> {
 }
 
 fn notary_key() -> Result<SigningKey> {
-    let path = PathBuf::from(env::var("HOME")?).join(".config/antseed-test-notary.key");
-    if let Ok(bytes) = std::fs::read(&path) {
-        return Ok(SigningKey::from_slice(&bytes)?);
+    use std::{io::Write, os::unix::fs::OpenOptionsExt};
+    let dir = PathBuf::from(env::var("HOME")?).join(".config");
+    let path = dir.join("antseed-test-notary.key");
+    match std::fs::read(&path) {
+        Ok(bytes) => return Ok(SigningKey::from_slice(&bytes)?),
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.into()),
+        Err(_) => {}
     }
+    std::fs::create_dir_all(&dir)?;
     let key = SigningKey::random(&mut k256::elliptic_curve::rand_core::OsRng);
-    std::fs::write(&path, key.to_bytes())?;
-    std::fs::set_permissions(&path, std::os::unix::fs::PermissionsExt::from_mode(0o600))?;
+    std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&path)?.write_all(&key.to_bytes())?;
     Ok(key)
 }
 

@@ -6,7 +6,7 @@ fn sha256(bytes: &[u8]) -> [u8; 32] {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args: Vec<_> = env::args_os().skip(1).collect();
+    let args: Vec<_> = env::args().skip(1).collect();
     let [input, journal, envelope, plan] = args.as_slice() else {
         return Err("usage: antseed-kbf-core INPUT JOURNAL ENVELOPE PLAN".into());
     };

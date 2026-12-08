@@ -12,7 +12,7 @@ export CFLAGS_riscv64ima_zisk_zkvm_elf="${CFLAGS_riscv64ima_zisk_zkvm_elf:---tar
 export AR_riscv64ima_zisk_zkvm_elf=${AR_riscv64ima_zisk_zkvm_elf:-ar}
 elf=${ZKTLS_ELF:-target/elf/riscv64ima-zisk-zkvm-elf/release/zktls-guest}
 if [[ -z ${ZKTLS_ELF:-} ]]; then
-  "${CARGO_ZISK:-cargo-zisk-cpu}" build --release --features guest --bin zktls-guest
+  "${CARGO_ZISK:-cargo-zisk}" build --release --features guest --bin zktls-guest
 fi
 node - <<'JS'
 const fs = require('node:fs');

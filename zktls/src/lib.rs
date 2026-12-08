@@ -279,8 +279,37 @@ pub const PASS1_REQUESTS: [u8; 32] = [
     0xe9, 0x15, 0xf6, 0x41, 0x86, 0x14, 0x05, 0xaf, 0x1a, 0x94, 0x00, 0xf7, 0xa5, 0xd3, 0x1f, 0x3d,
 ];
 
+pub mod reference;
+
 /// Verifies an ordered batch whose request bodies hash (in order) to `pinned_requests`.
 pub fn run_moonshot_batch(input: &[u8], pinned_requests: &[u8; 32]) -> Result<[u8; 104], &'static str> {
+    verify_batch(input, pinned_requests).map(|(out, _)| out)
+}
+
+/// The batch output followed by the audit scorer's counts (20 bytes), verdict and pending flag
+/// for these answers, scored against the audit's own answer key.
+pub fn run_moonshot_reference(
+    input: &[u8],
+    pinned_requests: &[u8; 32],
+    scoring: &[u8],
+    plan: &[u8],
+) -> Result<[u8; 126], &'static str> {
+    let (batch, journals) = verify_batch(input, pinned_requests)?;
+    let mut key = reference::AnswerKey::new(scoring, plan)?;
+    if journals.len() != key.batches() {
+        return Err("call count differs from the audit's batches");
+    }
+    for (i, journal) in journals.iter().enumerate() {
+        key.fill(i, &reference::answers(journal))?;
+    }
+    let score = key.score()?;
+    let mut out = [0; 126];
+    out[..104].copy_from_slice(&batch);
+    out[104..126].copy_from_slice(&score[228..250]);
+    Ok(out)
+}
+
+fn verify_batch(input: &[u8], pinned_requests: &[u8; 32]) -> Result<([u8; 104], Vec<Vec<u8>>), &'static str> {
     let mut rest = input.strip_prefix(b"ASMOON01").ok_or("batch domain mismatch")?;
     let mut take = |n: usize| -> Result<&[u8], &'static str> {
         let (head, tail) = rest.split_at_checked(n).ok_or("truncated batch")?;
@@ -293,6 +322,7 @@ pub fn run_moonshot_batch(input: &[u8], pinned_requests: &[u8; 32]) -> Result<[u
     }
     let (mut journals, mut answers, mut pinned) = (Sha256::new(), Sha256::new(), Sha256::new());
     let mut requests: Vec<Vec<u8>> = Vec::new();
+    let mut calls_out = Vec::new();
     let mut count = 0u32;
     for _ in 0..calls {
         let len = u32::from_le_bytes(take(4)?.try_into().unwrap()) as usize;
@@ -305,6 +335,7 @@ pub fn run_moonshot_batch(input: &[u8], pinned_requests: &[u8; 32]) -> Result<[u
         journals.update(&journal);
         answers.update(&journal[161..]);
         count += journal[160] as u32;
+        calls_out.push(journal);
     }
     if !rest.is_empty() {
         return Err("trailing batch bytes");
@@ -318,7 +349,7 @@ pub fn run_moonshot_batch(input: &[u8], pinned_requests: &[u8; 32]) -> Result<[u
     out[64..96].copy_from_slice(&answers.finalize());
     out[96..100].copy_from_slice(&calls.to_le_bytes());
     out[100..].copy_from_slice(&count.to_le_bytes());
-    Ok(out)
+    Ok((out, calls_out))
 }
 
 pub fn ecdsa_selftest() -> [u8; 4] {
@@ -457,6 +488,29 @@ mod tests {
         assert_eq!(http_message(b"X\r\nbad name: v\r\n\r\n", "X").err(), Some("malformed HTTP header name"));
         assert_eq!(http_message(b"X\r\nh: a\x01b\r\n\r\n", "X").err(), Some("control character in HTTP header"));
         assert!(http_message(b"X\r\nAuthorization: \0\0\r\n\r\n", "X").is_ok());
+    }
+
+    #[test]
+    fn answer_key_and_plan_must_be_the_audits() {
+        let input = include_bytes!("../../out/input.bin");
+        let frame = |i: usize| {
+            let mut at = 0;
+            for _ in 0..i {
+                at += 8 + (u64::from_le_bytes(input[at..at + 8].try_into().unwrap()) as usize).div_ceil(8) * 8;
+            }
+            let len = u64::from_le_bytes(input[at..at + 8].try_into().unwrap()) as usize;
+            input[at + 8..at + 8 + len].to_vec()
+        };
+        let (scoring, plan) = (frame(0), frame(2));
+        let mut key = reference::AnswerKey::new(&scoring, &plan).unwrap();
+        assert_eq!(key.batches(), 24);
+        assert_eq!(key.fill(0, &[1.0; 9]).err(), Some("answer count differs from the audit batch"));
+        let mut changed = scoring.clone();
+        changed[210 + 10] ^= 1;
+        assert_eq!(reference::AnswerKey::new(&changed, &plan).err(), Some("answer key differs from the audit's"));
+        let mut changed = plan.clone();
+        changed[20] ^= 1;
+        assert_eq!(reference::AnswerKey::new(&scoring, &changed).err(), Some("request plan differs from the audit's"));
     }
 
     #[test]

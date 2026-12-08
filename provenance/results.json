@@ -48,15 +48,11 @@
     "wrappedSha256": "19b85a0248c66bc0bf1edea0eea54fb55d51ca92f4c461605d6af6b341f24905"
   },
   "referenceZkTLS": {
-    "status": "smoke test, local in-process notary (not trustless)",
+    "status": "24 recordings with a local in-process notary (local testing)",
     "tlsn": "47aee45b53e06648c1b2ad3689b367b8c923fdec",
     "host": "api.moonshot.ai",
-    "request": "POST /v1/chat/completions, audit batch 1 (10 questions), kimi-k3, reasoning_effort low, max_completion_tokens 1800, temperature omitted",
-    "response": "200, finish_reason stop, 385 prompt + 308 completion tokens (219 reasoning)",
     "hiddenBytes": "Authorization header value only",
     "notaryKeySec1": "zktls/fixtures/local-notary.sec1",
-    "presentation": "evidence/zkTLS/moonshot/pass1/b01.bin",
-    "earlierAttempt": "temperature 0 rejected by Moonshot: only 0.6 is allowed (evidence/zkTLS/moonshot/batch1-temperature0-rejected.bin)",
     "zkGuestSteps": 5821700,
     "guestOutput": "attestation digests + request body SHA-256 + answer count + answers (f64 LE)",
     "pass1": {
@@ -78,8 +74,8 @@
       "rateLimit": "kimi-k3 3 requests/minute; 429 replies discarded and retried"
     },
     "batchGuest": {
-      "steps": 29225633,
-      "totalCost": 3423694766,
+      "steps": 31703648,
+      "totalCost": 3671033626,
       "stepsBeforePatches": 140597412,
       "totalCostBeforePatches": 14224181329,
       "patches": "ring (RSA modexp, R^2 skip, SHA-256), sha2, blake3, k256 ECDSA -> ZisK precompiles, ZisK target only",
@@ -104,28 +100,120 @@
         "droppedCall": "rejected (pinned workload)"
       },
       "pinnedRequests": "8a1038912a92502f4c6eb45f7f222e30e915f641861405af1a9400f7a5d31f3d",
-      "elfSha256": "03a0e13fd2b2f09a207241b4b95aaa5de9999b3c14d48e95041c5751e4dc98b4",
+      "elfSha256": "82e617a50ccc223dddc1078e49b7d64a248924514f6babe7b2c591125ab31694",
       "inputSha256": "721b221f308c5797d0083cf977f746a15ac0096b736e679b5679b281437987ee",
-      "journalSha256": "c47e25399e61291daa10cf9efe4f2881e3478ca210686a68257ee71c84ee5a7d",
-      "codexReview": "no critical finding in patches; parsing findings fixed (strict HTTP, repeated JSON keys, pinned workload); open: hidden-range grammar, freshness, ring RSA signing on ZisK"
+      "journalSha256": "c3e8a918b2733c6f02d9547db4fe6ff3bc0a85b4e3bd38a6e7c0f6c1bdb42eb5",
+      "codexReview": "no critical finding in patches; parsing findings fixed (strict HTTP, repeated JSON keys, pinned workload); open: hidden-range grammar, freshness, ring RSA signing on ZisK",
+      "output": "126 bytes: 104-byte batch commitment + audit scorer counts, verdict, pending"
     },
     "proof": {
-      "host": "omarchy, CPU prover, --minimal-memory",
-      "elf": "prebuilt/moonshot-guest.elf",
-      "programVK": "0x6ed881d59b12bce47efaa113d9c8e85423bd4e7c818a64469fbeb197e793d1a3",
-      "stageRoot": "0xedf3a1f810d95764e99c0db7affc52918f3bbc7444f222891d1675897a63cb2d",
-      "starkSeconds": 977,
-      "wrapSeconds": 253,
-      "starkProofBytes": 412800,
-      "wrappedProofBytes": 520846,
-      "solidityProofBytes": 6752,
-      "localEvmGas": 442887,
-      "changedJournal": "rejected",
-      "changedProof": "rejected",
-      "leafSha256": "d05e4ee4a7486c54390498e70fe490b198b8010e07ec088c8047c570dd2d8f97",
-      "wrappedSha256": "8d180999bf10c9d6a836024e61b0625e7c00b368af7a7d1f808f86c31c51648e",
+      "host": "RTX 5090 box, GPU",
+      "programVK": "0xe1ea66a17f36243fb0f19f9f38b4024dceee70ddd8361b7dd7b626bd506f7aa4",
+      "programSetupSeconds": 30.0,
+      "starkSeconds": 26.1,
+      "wrapSeconds": 31.1,
+      "evmGas": 442959,
+      "provenStatement": "Moonshot kimi-k3: 11 misses of 160 against the audit answer key, verdict SAME",
       "files": "evidence/moonshot-proof/"
-    }
+    },
+    "firstRequestRejected": "temperature 0 rejected by Moonshot (evidence/zkTLS/moonshot/batch1-temperature0-rejected.bin)"
   },
-  "ziskVersion": "1.4.0-alpha"
+  "ziskVersion": "1.4.0-alpha",
+  "benchmarkRtx5090": {
+    "host": "vast.ai, RTX 5090 32 GB, 96 cores, 503 GB RAM, ZisK v1.4.0-alpha GPU build, fresh clone at c1784b2",
+    "nativeReplaySeconds": 41,
+    "audit": {
+      "runs": 3,
+      "programSetupSeconds": [
+        13.1,
+        12.8,
+        12.8
+      ],
+      "starkSeconds": [
+        83.6,
+        22.5,
+        22.9
+      ],
+      "wrapSeconds": [
+        31.8,
+        31.6,
+        31.4
+      ],
+      "scriptSeconds": [
+        129,
+        67,
+        68
+      ],
+      "peakRamGiB": 24,
+      "peakGpuGiB": 31,
+      "evmGas": 444099
+    },
+    "moonshot": {
+      "runs": 3,
+      "programSetupSeconds": [
+        29.0,
+        29.4,
+        28.8
+      ],
+      "starkSeconds": [
+        25.1,
+        24.6,
+        24.6
+      ],
+      "wrapSeconds": [
+        31.4,
+        28.1,
+        27.2
+      ],
+      "scriptSeconds": [
+        86,
+        83,
+        81
+      ],
+      "peakRamGiB": 24,
+      "peakGpuGiB": 31,
+      "evmGas": 442755,
+      "note": "earlier unscored batch guest; current scored guest proof in referenceZkTLS.proof"
+    },
+    "note": "first audit run includes GPU warm-up"
+  },
+  "aggregation": {
+    "host": "RTX 5090 box, scripts/prover-service.sh (zisk-coordinator + zisk-worker-gpu --snark --preload-snark), scripts/fold-moonshot.sh",
+    "leafElf": "prebuilt/moonshot-leaf.elf (scores its questions against the audit answer key)",
+    "recurserVK": "0x4db4023e8d74f3aed81c13e597d7101639c2d70ea5e1000692f8c6c54d952339",
+    "jobs24": {
+      "leavesSeconds": 97.9,
+      "foldsSeconds": 7.7,
+      "folds": 23,
+      "wrapSeconds": 2.3,
+      "oneTimeSetupSeconds": {
+        "leafKey": 28.4,
+        "leafSetup": 32.4,
+        "recurser": 246.4
+      },
+      "answers": 160,
+      "misses": 11,
+      "scored": 160,
+      "evmGas": 442455,
+      "journalSha256": "477b85a91e48adc1a7c0a846de6fa241c722619f1bfbdcce7dae38f33ee7e85f",
+      "files": "evidence/fold-proof/"
+    },
+    "jobs240": {
+      "leavesSeconds": 980.3,
+      "foldsSeconds": 79.9,
+      "folds": 239,
+      "wrapSeconds": 2.2,
+      "answers": 1600,
+      "misses": 110,
+      "scored": 1600,
+      "evmGas": 442599,
+      "files": "evidence/fold-proof-240/",
+      "note": "synthetic: the 24 recordings reused"
+    },
+    "cliPerStepComparison": {
+      "leafSeconds": 25,
+      "foldSeconds": 18,
+      "note": "one cargo-zisk process per step reloads the prover; about 21 s of the 25 s is start-up"
+    }
+  }
 }

@@ -27,7 +27,12 @@ case "${1:-audit}" in
     (cd evm; node verify.cjs audit "$src" ../out/solidity.json ../out/native-journal.bin) | tee out/evm-audit-result.json
     ;;
   moonshot)
-    (cd evm; node verify.cjs moonshot "$src" ../out/moonshot-solidity.json ../out/moonshot-journal.bin) | tee out/evm-moonshot-result.json
+    proof="${MOONSHOT_PROOF_DIR:-evidence/moonshot-proof}"
+    (cd evm; node verify.cjs moonshot "$src" "../$proof/solidity.json" "../$proof/journal.bin") | tee out/evm-moonshot-result.json
     ;;
-  *) echo 'usage: evm.sh [audit|moonshot|control]' >&2; exit 2 ;;
+  fold)
+    proof="${FOLD_PROOF_DIR:-evidence/fold-proof}"
+    (cd evm; node verify.cjs fold "$src" "../$proof/solidity.json" "../$proof/journal.bin") | tee out/evm-fold-result.json
+    ;;
+  *) echo 'usage: evm.sh [audit|moonshot|fold|control]' >&2; exit 2 ;;
 esac
