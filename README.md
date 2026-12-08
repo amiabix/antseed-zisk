@@ -13,37 +13,50 @@ This proof of concept takes one published audit — epoch 34, agent 1167745, mod
 
 ```mermaid
 flowchart LR
-    KEY["Audit answer key<br/>pinned SHA-256"]
+    classDef src fill:#eef2ff,stroke:#6366f1,color:#1e1b4b
+    classDef work fill:#f8fafc,stroke:#64748b,color:#0f172a
+    classDef zk fill:#ecfdf5,stroke:#059669,color:#064e3b
+    classDef out fill:#fff7ed,stroke:#ea580c,color:#431407
 
     subgraph Audit["Audit proof"]
         direction LR
-        S["Antseed seller"] -- "signed replies" --> PUB["Published audit<br/>Base + IPFS"]
-        PUB --> RP["Native replay<br/>replay/"]
-        RP -- "24 signed replies<br/>160 questions" --> AG["Audit guest<br/>guest/ + core/<br/>check signatures, read answers<br/>score: SAME / DIFF / UNDETERMINED"]
+        S["Antseed seller"]:::src -- "signed replies" --> AUD["Antseed auditor<br/>sends the quiz"]:::src
+        AUD -- "publishes evidence" --> PUB["Published audit<br/>Base + IPFS"]:::src
+        PUB --> RP["Native replay<br/>replay/"]:::work
+        RP -- "24 signed replies<br/>160 questions" --> AG["Audit guest<br/>guest/ + core/<br/>check signatures, read answers<br/>score: SAME / DIFF / UNDETERMINED"]:::zk
     end
+
+    KEY["Audit answer key<br/>pinned SHA-256"]:::src
+    PUB -- "reference answers" --> KEY
+
+    M["api.moonshot.ai<br/>kimi-k3"]:::src --> N["TLSNotary<br/>local notary, used for local testing"]:::work
+    N --> REC["24 recordings<br/>160 questions"]:::src
 
     subgraph Ref["Reference proof"]
         direction LR
-        M["api.moonshot.ai<br/>kimi-k3"] --> N["TLSNotary<br/>local notary, used for local testing"]
-        N --> REC["24 recordings<br/>160 questions"]
-        REC --> MG["Moonshot guest<br/>zktls/<br/>verify recordings, read answers<br/>score against the same key"]
+        MG["Moonshot guest<br/>zktls/<br/>verify recordings, read answers<br/>score against the same key"]:::zk
     end
 
     subgraph Agg["Aggregation (ZisK recurser)"]
         direction LR
-        L["Leaf proofs<br/>moonshot-leaf, one job each<br/>score own questions"] --> F["Folds<br/>contiguous range, hash chain<br/>add answers and misses"]
+        L["Leaf proofs<br/>moonshot-leaf, one job each<br/>score own questions"]:::zk --> F["Folds<br/>contiguous range, hash chain, same notary<br/>add answers, misses, scored"]:::zk
     end
 
+    REC -- "all 24" --> MG
     REC -- "one per job" --> L
     KEY --> AG
     KEY --> MG
     KEY --> L
-    AG --> W1["STARK proof<br/>SNARK wrap"]
-    MG --> W2["STARK proof<br/>SNARK wrap"]
-    F --> W3["Final proof<br/>SNARK wrap"]
-    W1 --> V["Solidity verifier<br/>ZiskVerifier, local chain<br/>evm/verify.cjs"]
+    AG --> W1["STARK proof<br/>SNARK wrap"]:::zk
+    MG --> W2["STARK proof<br/>SNARK wrap"]:::zk
+    F --> W3["Final proof<br/>SNARK wrap"]:::zk
+    W1 --> V["Solidity verifier<br/>ZiskVerifier, local chain<br/>evm/verify.cjs"]:::out
     W2 --> V
     W3 --> V
+
+    style Audit fill:#ffffff,stroke:#cbd5e1,color:#334155
+    style Ref fill:#ffffff,stroke:#cbd5e1,color:#334155
+    style Agg fill:#ffffff,stroke:#cbd5e1,color:#334155
 ```
 
 ## Results
