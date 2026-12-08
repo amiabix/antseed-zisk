@@ -2,6 +2,8 @@
 
 An initial attempt at making an Antseed model audit checkable by anyone, using the ZisK zkVM.
 
+Repository: <https://github.com/amiabix/antseed-zisk>
+
 Antseed is a marketplace where sellers sell access to AI models. To check that a seller really runs the model they claim, an auditor sends the seller a quiz and compares the answers with an answer key from the real model. The verdict (SAME, DIFF or UNDETERMINED) is published on Base.
 
 This PoC takes **one** published audit (epoch 34, agent 1167745, `kimi-k3`, verdict SAME, [Base transaction](https://basescan.org/tx/0xf474544bb7c4f58fba7f87bc82a632fc9bc568721e358f418dd5a80b303dfe12)) and proves two things:
