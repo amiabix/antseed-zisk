@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@noble/hashes": "1.3.2",
+    "ethers": "6.16.0",
+    "hash-wasm": "4.12.0"
+  },
+  "name": "antseed-kbf-offline-replay",
+  "scripts": {
+    "test": "node --experimental-transform-types --test replay.test.mjs",
+    "replay": "node --experimental-transform-types replay.mjs"
+  }
+}

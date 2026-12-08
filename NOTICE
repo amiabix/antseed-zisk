@@ -1,0 +1,4 @@
+The KBF statistical routines in core/src/lib.rs are a Rust port of Antseed's
+packages/fingerprints/src/verifiers/kbf/{scoring,stats,verdict}.ts, at
+https://github.com/AntSeed/antseed/tree/80d10197b95c3af62b9f9c9190c184463918d67b
+(GPL-3.0). The native replay loads selected original files from that revision.

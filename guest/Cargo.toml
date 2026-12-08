@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "antseed-kbf-guest"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+antseed-kbf-core = { path = "../core" }
+ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", rev = "64a1f1664184e76053686745d50c6b9aaa51b034" }
+serde_json = "=1.0.154"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

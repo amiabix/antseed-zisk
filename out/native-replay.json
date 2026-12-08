@@ -1,0 +1,1958 @@
+{
+  "schema": "antseed-kbf-questions-replay-v1",
+  "upstream": "80d10197b95c3af62b9f9c9190c184463918d67b",
+  "epoch": "34",
+  "seller": "1167745",
+  "peerId": "0da66a4e5f2a47c24396a790cffa93b8ae69cd0c",
+  "service": "kimi-k3",
+  "serviceHash": "0x1794d828b03ce15cfd703a5e17fe6faebec4954a840272348739975b4d8bd88c",
+  "model": "kimi-k3",
+  "modelHash": "0x1794d828b03ce15cfd703a5e17fe6faebec4954a840272348739975b4d8bd88c",
+  "publicationHash": "0xd289adc555ed50e76a5e93479c8cbb9fbee3e146f2c5360522b7fb7fece98abb",
+  "sellerEvidenceHash": "0x73bb7fd9cbfe5b09dfc6d93d5f808609933df00f9a727013c55a4f98a8c4c213",
+  "referenceId": "sha256:bcb0c8f66a3fe2071df36bdbfca3a2ac43c94bc8b91b0af1c1a499fb3e2ff955",
+  "coverageRule": "kbf-coverage-v1",
+  "decisionRule": "kbf-extension-v2",
+  "questionsVerdict": "SAME",
+  "replayedCompositeVerdict": "SAME",
+  "publishedCompositeVerdict": "SAME",
+  "stats": {
+    "selfHamming": 10,
+    "selfTotal": 160,
+    "targetHamming": 16,
+    "targetTotal": 160,
+    "targetCoverage": 1,
+    "p0Cp99": 0.12193810970861074,
+    "pValueBinomial": 0.8335036264209081,
+    "selfCoverage": 1
+  },
+  "probes": [
+    {
+      "answer": 29000000,
+      "consensus": 29300000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1995,
+      "consensus": 1995,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1990,
+        2030
+      ]
+    },
+    {
+      "answer": 2,
+      "consensus": 2,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 50,
+      "consensus": 50,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 28739,
+      "consensus": 28784,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 17344,
+      "consensus": 17344,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 37000000,
+      "consensus": 37000000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1977,
+      "consensus": 1977,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1950,
+        2030
+      ]
+    },
+    {
+      "answer": 9058,
+      "consensus": 9058,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 14435,
+      "consensus": 14335,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 2007,
+      "consensus": 2007,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1950,
+        2030
+      ]
+    },
+    {
+      "answer": 1917,
+      "consensus": 1917,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 87,
+      "consensus": 83,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 130,
+      "consensus": 130,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 33,
+      "consensus": 33,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 53.8,
+      "consensus": 73,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 600000000,
+      "consensus": 600000000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 44,
+      "consensus": 44,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 68,
+      "consensus": 68,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 44,
+      "consensus": 44,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 5,
+      "consensus": 5,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 2001,
+      "consensus": 2001,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1990,
+        2030
+      ]
+    },
+    {
+      "answer": 204,
+      "consensus": 204,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 1932,
+      "consensus": 1932,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 3407,
+      "consensus": 3408,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 1970,
+      "consensus": 1970,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1950,
+        2030
+      ]
+    },
+    {
+      "answer": 234,
+      "consensus": 234,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 2004,
+      "consensus": 2004,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 140000,
+      "consensus": 140000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 830,
+      "consensus": 830,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 3547,
+      "consensus": 3547,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 480,
+      "consensus": 480,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 153,
+      "consensus": 153,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 4440,
+      "consensus": 4440,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 1991,
+      "consensus": 1991,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 723,
+      "consensus": 733.2,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 29000000,
+      "consensus": 29000000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 0.022,
+      "consensus": 0.022,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 17088,
+      "consensus": 17088,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 13,
+      "consensus": 13,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 2000,
+      "consensus": 2000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 11025,
+      "consensus": 11025,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 1902,
+      "consensus": 1902,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 420000000,
+      "consensus": 420000000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1996,
+      "consensus": 2011,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 91,
+      "consensus": -91,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 2013,
+      "consensus": 2013,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 49,
+      "consensus": 49,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 513,
+      "consensus": 513,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 735,
+      "consensus": 700.129,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1999,
+      "consensus": 1999,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 26,
+      "consensus": 26,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 2000,
+      "consensus": 2002,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1950,
+        2030
+      ]
+    },
+    {
+      "answer": 3293,
+      "consensus": 3293,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 72,
+      "consensus": 72,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 142,
+      "consensus": 142,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 1949,
+      "consensus": 1949,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 37,
+      "consensus": 37,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 72,
+      "consensus": 72,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 1998,
+      "consensus": 1998,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1990,
+        2030
+      ]
+    },
+    {
+      "answer": 1991,
+      "consensus": 1991,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 1995,
+      "consensus": 1995,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1990,
+        2030
+      ]
+    },
+    {
+      "answer": 3921,
+      "consensus": 3921,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 25,
+      "consensus": 25,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 23,
+      "consensus": 23,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 200,
+      "consensus": 200,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 44,
+      "consensus": 44,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 1950,
+      "consensus": 1950,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 4,
+      "consensus": 4,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 2103,
+      "consensus": 2103,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 3094.4,
+      "consensus": 3094,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 200,
+      "consensus": 200,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 1882,
+      "consensus": 1882,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 18,
+      "consensus": 18,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 1670,
+      "consensus": 1695,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 62,
+      "consensus": 62,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 78,
+      "consensus": 78,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 1997,
+      "consensus": 1990,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1990,
+        2030
+      ]
+    },
+    {
+      "answer": 250,
+      "consensus": 250,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 2001,
+      "consensus": 2001,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 40,
+      "consensus": 40,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 755.6,
+      "consensus": 755.3,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 9,
+      "consensus": 9,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 245,
+      "consensus": 245,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 2011,
+      "consensus": 2011,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1990,
+        2030
+      ]
+    },
+    {
+      "answer": 616.7,
+      "consensus": 616.3,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1088,
+      "consensus": 1088,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 300,
+      "consensus": 357,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 58,
+      "consensus": 58,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 2018,
+      "consensus": 2019,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1950,
+        2030
+      ]
+    },
+    {
+      "answer": 1960,
+      "consensus": 1960,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1950,
+        2030
+      ]
+    },
+    {
+      "answer": 62,
+      "consensus": 62,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 144,
+      "consensus": 143,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 127,
+      "consensus": 127,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 36,
+      "consensus": 36,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 194,
+      "consensus": 194,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 1035,
+      "consensus": 1035,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 1763,
+      "consensus": 1763,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 56,
+      "consensus": 56,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 120,
+      "consensus": 96,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 125,
+      "consensus": 125,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 2,
+      "consensus": 2,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 347,
+      "consensus": 347,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1899,
+      "consensus": 1917,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 1968,
+      "consensus": 1968,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1950,
+        2030
+      ]
+    },
+    {
+      "answer": 58,
+      "consensus": 58,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 6193.3,
+      "consensus": 6193,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 8148,
+      "consensus": 8149,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 218,
+      "consensus": 218,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 5,
+      "consensus": 5,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -10000000000,
+        10000000000
+      ]
+    },
+    {
+      "answer": 82.1,
+      "consensus": 82.1,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 2006,
+      "consensus": 2006,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 1931,
+      "consensus": 1931,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 133,
+      "consensus": 133,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 1400,
+      "consensus": 1400,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 24,
+      "consensus": 24,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": -24,
+      "consensus": -24,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -10000000000,
+        10000000000
+      ]
+    },
+    {
+      "answer": 0.5,
+      "consensus": 0.5,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 48,
+      "consensus": 48,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 10,
+      "consensus": 10,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 9,
+      "consensus": 9,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 544,
+      "consensus": 544,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 4502,
+      "consensus": 4502,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 88,
+      "consensus": 88,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 1996,
+      "consensus": 1996,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 2022,
+      "consensus": 2022,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 42.23,
+      "consensus": 42.5,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 56,
+      "consensus": 42,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 1999,
+      "consensus": 1999,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 2016,
+      "consensus": 2016,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 7,
+      "consensus": 7,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 604,
+      "consensus": 604,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 86,
+      "consensus": 86,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1924,
+      "consensus": 1924,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 58,
+      "consensus": 58,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 21300,
+      "consensus": 19992,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 2015,
+      "consensus": 2015,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 108,
+      "consensus": 108,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        600
+      ]
+    },
+    {
+      "answer": 1999,
+      "consensus": 1999,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1990,
+        2030
+      ]
+    },
+    {
+      "answer": 0.00262,
+      "consensus": 0.0026,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 1,
+      "consensus": 1,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 2146,
+      "consensus": 2146,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 1.1,
+      "consensus": 1.1,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 741,
+      "consensus": 715.4,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        0,
+        1000000000000000
+      ]
+    },
+    {
+      "answer": 200,
+      "consensus": 90,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        10000
+      ]
+    },
+    {
+      "answer": 72,
+      "consensus": 72,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 11281,
+      "consensus": 11275,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 4,
+      "consensus": 4,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 12,
+      "consensus": 12,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 1994,
+      "consensus": 1994,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 2002,
+      "consensus": 2002,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 2,
+      "consensus": 2,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 8,
+      "consensus": 8,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.1
+      },
+      "range": [
+        0.01,
+        5000
+      ]
+    },
+    {
+      "answer": 44,
+      "consensus": 44,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2000
+      ]
+    },
+    {
+      "answer": 1023,
+      "consensus": 1023,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        -3000,
+        2030
+      ]
+    },
+    {
+      "answer": 1447,
+      "consensus": 1794,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.05
+      },
+      "range": [
+        1,
+        1000000000
+      ]
+    },
+    {
+      "answer": 2000,
+      "consensus": 2000,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        1,
+        2030
+      ]
+    },
+    {
+      "answer": 3,
+      "consensus": 3,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 0
+      },
+      "range": [
+        0,
+        10000000000
+      ]
+    },
+    {
+      "answer": 200,
+      "consensus": 100,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    },
+    {
+      "answer": 840,
+      "consensus": 840,
+      "tolerance": {
+        "mode": "absolute",
+        "value": 3
+      },
+      "range": [
+        -300,
+        4000
+      ]
+    }
+  ],
+  "batchCounts": {
+    "total": 24,
+    "authenticated": 24,
+    "failed": 0,
+    "unauthenticated": 0
+  },
+  "scope": "KBF question scoring and seller ResponseAuth checked natively; signed Chat Completions requests reconstructed for the supported fixture; additional checks and reference endpoint provenance not independently replayed"
+}

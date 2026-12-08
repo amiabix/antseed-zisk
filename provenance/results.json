@@ -1,0 +1,131 @@
+{
+  "antseedCommit": "80d10197b95c3af62b9f9c9190c184463918d67b",
+  "ziskCommit": "64a1f1664184e76053686745d50c6b9aaa51b034",
+  "score": {
+    "verdict": "SAME",
+    "sellerMisses": 16,
+    "referenceMisses": 10,
+    "probes": 160,
+    "pValue": 0.8335036264209081,
+    "responseAuthCount": 24
+  },
+  "emulation": {
+    "steps": 3533920,
+    "totalCost": 697116863,
+    "elfSha256": "18b1f4ce22b6ce9bd8b3711e1a5767a8fd568af1ca213bd44bba3b9ccf6dcc1e",
+    "elfToolchain": "zisk rustc 1.99.0-dev, x86_64 Linux, built in ~/antseed-zisk-1.4/guest",
+    "inputSha256": "5cc9fc58e120ff5ac06d4f9f8ccbbfe2b80fca64d91bd78e3965457f6bdc3f5c",
+    "journalSha256": "3d9b69a405b66e30aa96babb7a92126a75efd7c442ba8275d8999e5237a2624b",
+    "parsedInsideGuest": true,
+    "negativeChecks": [
+      "seller",
+      "signed-request",
+      "signed-response",
+      "request-plan",
+      "scored-answer"
+    ]
+  },
+  "evmControl": {
+    "fixture": "upstream fib_mod, not the Antseed guest",
+    "proofBytes": 6752,
+    "transactionGas": 441711,
+    "changedJournal": "rejected",
+    "changedProof": "rejected"
+  },
+  "antseedProof": {
+    "host": "omarchy (32 cores, 30 GiB RAM + swap), CPU prover, --minimal-memory",
+    "programVK": "0x4cf4ea4c0ef0bbff52bec6473d118ce541f10d3b2b78aa5ef48c3fa171d317a9",
+    "stageRoot": "0xedf3a1f810d95764e99c0db7affc52918f3bbc7444f222891d1675897a63cb2d",
+    "starkProofBytes": 412800,
+    "starkSeconds": 2753,
+    "wrappedProofBytes": 520946,
+    "wrapSeconds": 313,
+    "solidityProofBytes": 6752,
+    "localEvmGas": 444171,
+    "changedJournal": "rejected",
+    "changedProof": "rejected",
+    "leafSha256": "c15921790e9a92e3e39f54618b28ae90a3d16021743e5ea91a90a0881ea489c2",
+    "wrappedSha256": "19b85a0248c66bc0bf1edea0eea54fb55d51ca92f4c461605d6af6b341f24905"
+  },
+  "referenceZkTLS": {
+    "status": "smoke test, local in-process notary (not trustless)",
+    "tlsn": "47aee45b53e06648c1b2ad3689b367b8c923fdec",
+    "host": "api.moonshot.ai",
+    "request": "POST /v1/chat/completions, audit batch 1 (10 questions), kimi-k3, reasoning_effort low, max_completion_tokens 1800, temperature omitted",
+    "response": "200, finish_reason stop, 385 prompt + 308 completion tokens (219 reasoning)",
+    "hiddenBytes": "Authorization header value only",
+    "notaryKeySec1": "zktls/fixtures/local-notary.sec1",
+    "presentation": "evidence/zkTLS/moonshot/pass1/b01.bin",
+    "earlierAttempt": "temperature 0 rejected by Moonshot: only 0.6 is allowed (evidence/zkTLS/moonshot/batch1-temperature0-rejected.bin)",
+    "zkGuestSteps": 5821700,
+    "guestOutput": "attestation digests + request body SHA-256 + answer count + answers (f64 LE)",
+    "pass1": {
+      "calls": 24,
+      "answers": 160,
+      "promptTokens": 8102,
+      "completionTokens": 10052,
+      "presentations": "evidence/zkTLS/moonshot/pass1/b01.bin .. b24.bin",
+      "answersFile": "evidence/zkTLS/moonshot/pass1/answers.txt",
+      "scoredAgainstAuditAnswerKey": {
+        "moonshotMisses": 11,
+        "referenceMisses": 10,
+        "sellerMisses": 16,
+        "verdict": "SAME",
+        "missedByBoth": 3,
+        "sellerOnlyMisses": 13,
+        "moonshotOnlyMisses": 8
+      },
+      "rateLimit": "kimi-k3 3 requests/minute; 429 replies discarded and retried"
+    },
+    "batchGuest": {
+      "steps": 29225633,
+      "totalCost": 3423694766,
+      "stepsBeforePatches": 140597412,
+      "totalCostBeforePatches": 14224181329,
+      "patches": "ring (RSA modexp, R^2 skip, SHA-256), sha2, blake3, k256 ECDSA -> ZisK precompiles, ZisK target only",
+      "selftests": {
+        "rsa": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ecdsa": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "tamper": {
+        "changedAnswer": "rejected",
+        "changedSignature": "rejected",
+        "droppedCall": "rejected (pinned workload)"
+      },
+      "pinnedRequests": "8a1038912a92502f4c6eb45f7f222e30e915f641861405af1a9400f7a5d31f3d",
+      "elfSha256": "03a0e13fd2b2f09a207241b4b95aaa5de9999b3c14d48e95041c5751e4dc98b4",
+      "inputSha256": "721b221f308c5797d0083cf977f746a15ac0096b736e679b5679b281437987ee",
+      "journalSha256": "c47e25399e61291daa10cf9efe4f2881e3478ca210686a68257ee71c84ee5a7d",
+      "codexReview": "no critical finding in patches; parsing findings fixed (strict HTTP, repeated JSON keys, pinned workload); open: hidden-range grammar, freshness, ring RSA signing on ZisK"
+    },
+    "proof": {
+      "host": "omarchy, CPU prover, --minimal-memory",
+      "elf": "prebuilt/moonshot-guest.elf",
+      "programVK": "0x6ed881d59b12bce47efaa113d9c8e85423bd4e7c818a64469fbeb197e793d1a3",
+      "stageRoot": "0xedf3a1f810d95764e99c0db7affc52918f3bbc7444f222891d1675897a63cb2d",
+      "starkSeconds": 977,
+      "wrapSeconds": 253,
+      "starkProofBytes": 412800,
+      "wrappedProofBytes": 520846,
+      "solidityProofBytes": 6752,
+      "localEvmGas": 442887,
+      "changedJournal": "rejected",
+      "changedProof": "rejected",
+      "leafSha256": "d05e4ee4a7486c54390498e70fe490b198b8010e07ec088c8047c570dd2d8f97",
+      "wrappedSha256": "8d180999bf10c9d6a836024e61b0625e7c00b368af7a7d1f808f86c31c51648e",
+      "files": "evidence/moonshot-proof/"
+    }
+  },
+  "ziskVersion": "1.4.0-alpha"
+}

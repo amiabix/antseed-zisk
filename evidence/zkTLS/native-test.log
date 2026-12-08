@@ -1,0 +1,28 @@
+    Blocking waiting for file lock on build directory
+   Compiling antseed-zktls-check v0.1.0 (/workspace/scratch/9b7d339408fd/antseed-zisk-poc/zktls)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.29s
+     Running unittests src/lib.rs (target/debug/build/antseed-zktls-check/265f663c8b32ae9e/out/antseed_zktls_check-265f663c8b32ae9e)
+
+running 4 tests
+test tests::rejects_trailing_bytes ... ok
+test tests::rejects_tampered_signature ... ok
+test tests::verifies_upstream_fixture ... ok
+test tests::rejects_wrong_identity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/native.rs (target/debug/build/antseed-zktls-check/7187c68fa05fc546/out/native-7187c68fa05fc546)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests antseed_zktls_check
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling antseed-zktls-check v0.1.0 (/workspace/scratch/9b7d339408fd/antseed-zisk-poc/zktls)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running `target/debug/native fixtures/presentation.bin out/native-journal.bin`

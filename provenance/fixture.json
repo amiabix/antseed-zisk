@@ -1,0 +1,20 @@
+{
+  "chainId": 8453,
+  "auditContract": "0x86b92dc48ef7c5a12de6e44409e83c8ef36657ff",
+  "blockNumber": 66120012,
+  "blockHash": "0x330e975ec19cc925ed16992657aed9718f02484fe73cc4832f0b760d3dba6b66",
+  "transactionHash": "0xf474544bb7c4f58fba7f87bc82a632fc9bc568721e358f418dd5a80b303dfe12",
+  "serviceAuditedLogIndex": 79,
+  "modelAuditedLogIndex": 82,
+  "identityRegistry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "epoch": 34,
+  "agentId": "1167745",
+  "historicalOwnerAndAgentWallet": "0x0da66a4e5f2a47c24396a790cffa93b8ae69cd0c",
+  "service": "kimi-k3",
+  "model": "kimi-k3",
+  "publishedVerdict": "SAME",
+  "modelAndServiceHash": "0x1794d828b03ce15cfd703a5e17fe6faebec4954a840272348739975b4d8bd88c",
+  "publicationEvidenceHash": "0xd289adc555ed50e76a5e93479c8cbb9fbee3e146f2c5360522b7fb7fece98abb",
+  "sellerEvidenceSha256": "73bb7fd9cbfe5b09dfc6d93d5f808609933df00f9a727013c55a4f98a8c4c213",
+  "publicationCid": "bafybeibx6szuhlittre3raovzyrpxgmyf3seodnfvgbe5eg4kveusife6i"
+}

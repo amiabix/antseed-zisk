@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const [reportFile, journalFile] = process.argv.slice(2);
+const report = JSON.parse(readFileSync(reportFile));
+const journal = readFileSync(journalFile);
+assert.equal(journal.length,256);
+assert.equal(journal.toString('ascii',0,8),'ASKBF001');
+assert.equal(journal.readBigUInt64LE(8),BigInt(report.epoch));
+assert.equal(BigInt('0x'+journal.subarray(16,48).toString('hex')), BigInt(report.seller));
+const fields = [[48,68,report.peerId],[68,100,report.serviceHash],[100,132,report.modelHash],[132,164,report.publicationHash],[164,196,report.sellerEvidenceHash]];
+for (const [start,end,want] of fields) assert.equal(journal.subarray(start,end).toString('hex'),want.replace(/^0x/,''));
+const counts=[report.stats.selfHamming,report.stats.selfTotal,report.probes.length,report.stats.targetHamming,report.stats.targetTotal];
+counts.forEach((n,i)=>assert.equal(journal.readUInt32LE(228+i*4),n));
+assert.equal(journal[248],{SAME:1,DIFF:2,UNDETERMINED:3}[report.questionsVerdict]);
+assert.equal(journal[249],0);
+assert.equal(journal.readUInt16LE(250),report.batchCounts.authenticated);
+assert.equal(journal.readUInt32LE(252),2);
+const journalSha256=createHash('sha256').update(journal).digest('hex');
+assert.equal(journalSha256,'3d9b69a405b66e30aa96babb7a92126a75efd7c442ba8275d8999e5237a2624b','journal differs from the pinned fixture journal');
+console.log(JSON.stringify({stage:'journal-check',questionVerdict:report.questionsVerdict,counts,authenticatedExchanges:journal.readUInt16LE(250),journalSha256}));
