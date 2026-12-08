@@ -13,27 +13,37 @@ This proof of concept takes one published audit — epoch 34, agent 1167745, mod
 
 ```mermaid
 flowchart LR
-    subgraph Audit["Audit path"]
+    KEY["Audit answer key<br/>pinned SHA-256"]
+
+    subgraph Audit["Audit proof"]
         direction LR
-        PUB["Published audit<br/>Base + IPFS"] --> RP["Native replay<br/>replay/ (Antseed code)"]
-        S["Antseed seller"] --> SR["24 signed replies<br/>160 quiz questions"]
-        RP --> SR
-        SR --> AG["Audit guest<br/>guest/ + core/<br/>check seller signatures<br/>read answers, score<br/>verdict SAME / DIFF / UNDETERMINED"]
-        K["Answer key<br/>pinned hash"] --> AG
-        AG --> P1["ZisK STARK proof"] --> W1["SNARK wrap"]
+        S["Antseed seller"] -- "signed replies" --> PUB["Published audit<br/>Base + IPFS"]
+        PUB --> RP["Native replay<br/>replay/"]
+        RP -- "24 signed replies<br/>160 questions" --> AG["Audit guest<br/>guest/ + core/<br/>check signatures, read answers<br/>score: SAME / DIFF / UNDETERMINED"]
     end
 
-    subgraph Ref["Reference path"]
+    subgraph Ref["Reference proof"]
         direction LR
-        M["api.moonshot.ai<br/>kimi-k3"] --> N["TLSNotary — local notary,<br/>used for local testing"]
-        N --> PR["24 presentations"]
-        PR --> MG["Moonshot guest<br/>zktls/<br/>verify recordings, read 160 answers<br/>score against the same key: SAME"]
-        MG --> P2["ZisK STARK proof"] --> W2["SNARK wrap"]
+        M["api.moonshot.ai<br/>kimi-k3"] --> N["TLSNotary<br/>local notary, used for local testing"]
+        N --> REC["24 recordings<br/>160 questions"]
+        REC --> MG["Moonshot guest<br/>zktls/<br/>verify recordings, read answers<br/>score against the same key"]
     end
 
+    subgraph Agg["Aggregation (ZisK recurser)"]
+        direction LR
+        L["Leaf proofs<br/>moonshot-leaf, one job each<br/>score own questions"] --> F["Folds<br/>contiguous range, hash chain<br/>add answers and misses"]
+    end
+
+    REC -- "one per job" --> L
+    KEY --> AG
+    KEY --> MG
+    KEY --> L
+    AG --> W1["STARK proof<br/>SNARK wrap"]
+    MG --> W2["STARK proof<br/>SNARK wrap"]
+    F --> W3["Final proof<br/>SNARK wrap"]
     W1 --> V["Solidity verifier<br/>ZiskVerifier, local chain<br/>evm/verify.cjs"]
     W2 --> V
-    K --> MG
+    W3 --> V
 ```
 
 ## Results
