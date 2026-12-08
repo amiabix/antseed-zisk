@@ -1,3 +1,0 @@
-[1796579739.432740] [8951e8a8c757:56   :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
-WARNING: Using insecure random number generator.
-process_rom() steps=6651297 duration=0.0913 tp=72.8570 Msteps/s freq=2596.0000 35.6314 clocks/step

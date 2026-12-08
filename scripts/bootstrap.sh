@@ -5,6 +5,8 @@ pin=80d10197b95c3af62b9f9c9190c184463918d67b
 if [[ ! -d upstream/.git ]]; then
   git init -q upstream
   git -C upstream remote add origin https://github.com/AntSeed/antseed.git
+fi
+if [[ "$(git -C upstream rev-parse -q --verify HEAD 2>/dev/null)" != "$pin" ]]; then
   git -C upstream fetch --depth=1 origin "$pin"
   git -C upstream checkout -q --detach FETCH_HEAD
 fi

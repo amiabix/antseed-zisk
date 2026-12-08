@@ -10,8 +10,10 @@ const { network } = require('hardhat');
 const pin = '64a1f1664184e76053686745d50c6b9aaa51b034';
 const leafRoot = '0xedf3a1f810d95764e99c0db7affc52918f3bbc7444f222891d1675897a63cb2d';
 const auditVK = '0x4cf4ea4c0ef0bbff52bec6473d118ce541f10d3b2b78aa5ef48c3fa171d317a9';
-const moonshotVK = '0x6ed881d59b12bce47efaa113d9c8e85423bd4e7c818a64469fbeb197e793d1a3';
-const moonshotJournalHash = 'c47e25399e61291daa10cf9efe4f2881e3478ca210686a68257ee71c84ee5a7d';
+const moonshotVK = '0xe1ea66a17f36243fb0f19f9f38b4024dceee70ddd8361b7dd7b626bd506f7aa4';
+const moonshotJournalHash = 'c3e8a918b2733c6f02d9547db4fe6ff3bc0a85b4e3bd38a6e7c0f6c1bdb42eb5';
+const foldVK = '0x4db4023e8d74f3aed81c13e597d7101639c2d70ea5e1000692f8c6c54d952339';
+const foldJournalHash = '477b85a91e48adc1a7c0a846de6fa241c722619f1bfbdcce7dae38f33ee7e85f';
 const controlVK = '0xed39a4bf37fadea5ad27fd5d35d04411ccc1aeb852a7a178634d41e7f253bb0b';
 const fixtureJournalHash = '3d9b69a405b66e30aa96babb7a92126a75efd7c442ba8275d8999e5237a2624b';
 const [mode, zisk, fixture, journalFile] = process.argv.slice(2);
@@ -24,21 +26,22 @@ function paddedPublics(journal) {
 }
 
 async function main() {
-  assert(['audit','moonshot','control'].includes(mode),'expected audit, moonshot or control');
+  assert(['audit','moonshot','fold','control'].includes(mode),'expected audit, moonshot, fold or control');
   const rev = execFileSync('git',['-C',zisk,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
   assert.equal(rev,pin);
   execFileSync('git',['-C',zisk,'diff','--quiet','HEAD','--','zisk-contracts/blake3']);
   const f=JSON.parse(fs.readFileSync(fixture));
   const raw = mode === 'control' ? Buffer.from('64e90200'.padEnd(512,'0'),'hex') : fs.readFileSync(journalFile);
   if (mode !== 'control') {
-    const want = mode === 'audit' ? fixtureJournalHash : moonshotJournalHash;
+    const want = {audit:fixtureJournalHash,moonshot:moonshotJournalHash,fold:process.env.FOLD_JOURNAL_SHA256 || foldJournalHash}[mode];
     assert.equal(createHash('sha256').update(raw).digest('hex'),want,'only the pinned journal is admitted');
   }
   const journal = Buffer.concat([raw,Buffer.alloc(256-raw.length)]);
   const expectedPub = paddedPublics(journal);
-  const vk = {audit:auditVK,moonshot:moonshotVK,control:controlVK}[mode];
+  const vk = {audit:auditVK,moonshot:moonshotVK,fold:foldVK,control:controlVK}[mode];
+  const root = mode === 'fold' ? foldVK : leafRoot;
   assert.equal(f.programVK.toLowerCase(),vk.toLowerCase());
-  assert.equal(f.rootCVadcopFinal.toLowerCase(),leafRoot);
+  assert.equal(f.rootCVadcopFinal.toLowerCase(),root);
   assert.equal(f.publicValues.toLowerCase(),expectedPub);
   assert.equal(getBytes(f.proofBytes).length,6752);
   const names=['IZiskVerifier.sol','PilfflonkVerifier.sol','ZiskVerifier.sol'];
@@ -76,16 +79,16 @@ contract PinnedAudit {
   const verifier=await (await deploy('ZiskVerifier')).deploy();
   await verifier.waitForDeployment();
   assert.equal(await verifier.getRootCVadcopFinal(),leafRoot);
-  const wrapped=await (await deploy('PinnedAudit')).deploy(await verifier.getAddress(),vk,leafRoot,'0x'+createHash('sha256').update(getBytes(expectedPub)).digest('hex'));
+  const wrapped=await (await deploy('PinnedAudit')).deploy(await verifier.getAddress(),vk,root,'0x'+createHash('sha256').update(getBytes(expectedPub)).digest('hex'));
   await wrapped.waitForDeployment();
   await wrapped.verify.staticCall(expectedPub,f.proofBytes);
   function changed(bytes,offset) {
     const patch=getBytes(bytes); patch[offset]^=1; return hexlify(patch);
   }
-  for (const i of {audit:[96,392,496],moonshot:[0,96,200],control:[0]}[mode]) {
+  for (const i of {audit:[96,392,496],moonshot:[0,96,200],fold:[8,80,144],control:[0]}[mode]) {
     const changedPub=changed(expectedPub,i);
     await assert.rejects(wrapped.verify.staticCall(changedPub,f.proofBytes));
-    await assert.rejects(verifier.verifySnarkProof.staticCall(vk,leafRoot,changedPub,f.proofBytes));
+    await assert.rejects(verifier.verifySnarkProof.staticCall(vk,root,changedPub,f.proofBytes));
   }
   await assert.rejects(wrapped.verify.staticCall(expectedPub,changed(f.proofBytes,0)));
   const data=wrapped.interface.encodeFunctionData('verify',[expectedPub,f.proofBytes]);

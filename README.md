@@ -1,62 +1,96 @@
 # Antseed audit in ZisK — proof of concept
 
-An initial attempt at making an Antseed model audit checkable by anyone, using the ZisK zkVM.
-
 Repository: <https://github.com/amiabix/antseed-zisk>
 
-Antseed is a marketplace where sellers sell access to AI models. To check that a seller really runs the model they claim, an auditor sends the seller a quiz and compares the answers with an answer key from the real model. The verdict (SAME, DIFF or UNDETERMINED) is published on Base.
+[Antseed](https://github.com/AntSeed/antseed) is a marketplace where sellers sell access to AI models. To check that a seller runs the model they claim, an auditor sends the seller a quiz and compares the answers with an answer key from the real model. The verdict (SAME, DIFF or UNDETERMINED) is published on Base.
 
-This PoC takes **one** published audit (epoch 34, agent 1167745, `kimi-k3`, verdict SAME, [Base transaction](https://basescan.org/tx/0xf474544bb7c4f58fba7f87bc82a632fc9bc568721e358f418dd5a80b303dfe12)) and proves two things:
+This proof of concept takes one published audit — epoch 34, agent 1167745, model `kimi-k3`, verdict SAME ([Base transaction](https://basescan.org/tx/0xf474544bb7c4f58fba7f87bc82a632fc9bc568721e358f418dd5a80b303dfe12)) — and uses the [ZisK](https://github.com/0xPolygonHermez/zisk) zkVM (v1.4.0-alpha) to produce two proofs that a Solidity verifier accepts:
 
-1. **The audit was scored honestly.** The seller's signed replies were checked, the answers read from them, and the verdict computed correctly.
-2. **The answer key holds up against the official model.** The same 160 questions were sent to Moonshot's own API through TLSNotary, and the recorded answers score SAME against the audit's answer key.
+1. **Audit proof.** The seller's 24 signed replies (160 questions) are checked against the seller's key, the answers are read from the signed text, and the score and verdict are recomputed.
+2. **Reference proof.** The same 160 questions were sent to Moonshot's API (`api.moonshot.ai`, `kimi-k3`) and recorded with TLSNotary. The proof verifies all 24 recordings, reads Moonshot's answers and scores them against the audit's own answer key, with the same pinned hash and the same scoring code as the audit proof. Moonshot's `kimi-k3` gets SAME.
 
-## How it fits together
+## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Audit["1. Audit proof"]
-        S[Seller] -- "24 signed replies<br/>(160 questions)" --> AG["Audit guest<br/>guest/ + core/"]
-        K["Answer key<br/>(pinned hash)"] --> AG
-        AG -- "verdict SAME<br/>256-byte journal" --> P1[ZisK proof]
+    subgraph Audit["Audit path"]
+        direction LR
+        PUB["Published audit<br/>Base + IPFS"] --> RP["Native replay<br/>replay/ (Antseed code)"]
+        S["Antseed seller"] --> SR["24 signed replies<br/>160 quiz questions"]
+        RP --> SR
+        SR --> AG["Audit guest<br/>guest/ + core/<br/>check seller signatures<br/>read answers, score<br/>verdict SAME / DIFF / UNDETERMINED"]
+        K["Answer key<br/>pinned hash"] --> AG
+        AG --> P1["ZisK STARK proof"] --> W1["SNARK wrap"]
     end
-    subgraph Ref["2. Reference check"]
-        M["api.moonshot.ai<br/>kimi-k3"] -- "24 HTTPS replies" --> N["TLSNotary<br/>(local notary)"]
-        N -- presentations --> MG["Moonshot guest<br/>zktls/"]
-        MG -- "160 answers<br/>104-byte journal" --> P2[ZisK proof]
+
+    subgraph Ref["Reference path"]
+        direction LR
+        M["api.moonshot.ai<br/>kimi-k3"] --> N["TLSNotary — local notary,<br/>used for local testing"]
+        N --> PR["24 presentations"]
+        PR --> MG["Moonshot guest<br/>zktls/<br/>verify recordings, read 160 answers<br/>score against the same key: SAME"]
+        MG --> P2["ZisK STARK proof"] --> W2["SNARK wrap"]
     end
-    P1 --> V["Solidity verifier<br/>(local chain)"]
-    P2 --> V
-    MG -. "answers scored vs key:<br/>11 misses vs 10 → SAME" .- K
+
+    W1 --> V["Solidity verifier<br/>ZiskVerifier, local chain<br/>evm/verify.cjs"]
+    W2 --> V
+    K --> MG
 ```
 
-## What was done
+## Results
 
-| Step | Result |
-|---|---|
-| Replay the audit with Antseed's own code | 160 questions; seller 16 misses, answer key's own baseline 10; SAME |
-| Audit guest in the ZisK emulator | 3,533,920 steps; output matches the native replay byte for byte |
-| Tampered inputs | Changed seller, request, reply, request plan or answer: rejected |
-| Audit proof | STARK 46 min + SNARK wrap 5 min (32-core, 30 GiB machine, CPU) |
-| Audit proof on a local chain | Accepted, 444,171 gas; changed journal or proof rejected |
-| Moonshot recordings | 24 calls, 160 questions, `kimi-k3`, API key hidden; about $0.19 (estimate from token counts) |
-| Moonshot answers vs answer key | 11 misses (key's baseline 10, seller 16) → SAME |
-| Moonshot guest | Verifies all 24 recordings and reads the answers in one run: 29,225,633 steps, 76% cheaper after routing RSA, SHA-256, BLAKE3 and secp256k1 to ZisK precompiles |
-| Moonshot proof | STARK 16 min + wrap 4 min; accepted on a local chain, 442,887 gas |
-| Review | Codex reviewed the guests and the crypto patches; its fixes are applied |
+Measured on one RTX 5090 (32 GB) with 96 CPU cores, from a fresh clone of this repository.
+
+| | Audit proof | Reference proof |
+|---|---|---|
+| Guest work | 24 signed replies, 160 answers, verdict | 24 TLSNotary recordings, 160 answers, verdict |
+| ZisK steps | 3,533,920 | 31,703,648 |
+| Program setup | 12.8 s | 30.0 s |
+| STARK proof | 22.5–22.9 s | 26.1 s |
+| SNARK wrap | 31.4–31.8 s | 31.1 s |
+| Peak memory (RAM / GPU) | 24 GB / 31 GB | 24 GB / 31 GB |
+| Solidity verification | 444,099 gas | 442,959 gas |
+
+Audit times are three warm runs. Both proofs pass ZisK's own verification, and the Solidity verifier rejects a changed proof or a changed public output.
+
+| Scored against the audit's answer key | Misses of 160 | Verdict |
+|---|---|---|
+| Answer key's own baseline | 10 | — |
+| Seller (audit proof) | 16 | SAME |
+| Moonshot `kimi-k3` (reference proof) | 11 | SAME |
+
+## Aggregation
+
+The reference work can also be split into one small proof per call and folded with ZisK's recurser into a single proof. Each leaf proves one recording and extends a hash chain; each fold checks that the two job ranges are contiguous, that the chain links up and that the notary is the same, and adds the answer counts. The final proof states the full range, the chain head, the answer total and the notary — and the Solidity verifier checks it at the same cost as a single proof.
+
+Each leaf also scores its own questions against the audit's answer key, and the folds add up the misses, so the final proof carries the score for the whole range.
+
+Measured on the same RTX 5090 through ZisK's prover service, which keeps the prover and the SNARK prover loaded (`scripts/prover-service.sh`, then `scripts/fold-moonshot.sh`):
+
+| Jobs | Leaf proofs | Folds | Wrap | Total | Final proof states | Solidity verification |
+|---|---|---|---|---|---|---|
+| 24 | 97.9 s (4.1 s each) | 7.7 s (23 × 0.33 s) | 2.3 s | 1.8 min | 160 answers, 11 misses | 442,455 gas |
+| 240 | 980 s (4.1 s each) | 79.9 s (239 × 0.33 s) | 2.2 s | 17.7 min | 1,600 answers, 110 misses | 442,599 gas |
+
+One-time setup when the leaf program changes: 5 min (leaf key 28 s, leaf setup 32 s, recurser 246 s). The 240-job run reuses the 24 recordings as synthetic jobs.
+
+The guests also reject tampered inputs: a changed seller, signed request, signed reply, request plan or answer in the audit; a changed answer, changed signature or missing call in the Moonshot recordings.
 
 ## Run
 
-Needs Bash, Git, curl, `sha256sum`, Node 24, Rust, and ZisK v1.4.0-alpha.
+Needs Linux, Bash, Git, curl, `sha256sum`, Node 24, Rust, and ZisK v1.4.0-alpha with its BLAKE3 STARK key and Pilfflonk SNARK key (`ZISK_STARK_KEY`, `ZISK_SNARK_KEY`). Set `ZISK_GPU=1` to prove on a GPU.
 
 ```sh
-./run.sh native   # fetch the pinned audit data and replay it with Antseed's code
-./run.sh emu      # also build the audit guest and compare its output with native
-./run.sh full     # also prove and verify on a local chain (needs Linux for the SNARK key)
-./scripts/evm.sh moonshot   # verify the Moonshot proof on a local chain
+./run.sh native                  # replay the published audit with Antseed's code
+./run.sh emu                     # also run the audit guest in the ZisK emulator
+./scripts/run-prepared.sh        # prove the audit with the prebuilt ELF and verify it on a local chain
+./scripts/prove-moonshot.sh      # prove the reference recordings
+./scripts/evm.sh moonshot        # verify the shipped reference proof on a local chain
+./scripts/prover-service.sh      # start a warm ZisK prover (coordinator + GPU worker)
+ZISK_COORDINATOR=http://127.0.0.1:7000 ./scripts/fold-moonshot.sh   # one leaf per call, fold, wrap
+./scripts/evm.sh fold            # verify the shipped 24-job folded proof on a local chain
 ```
 
-`full` needs the ZisK v1.4.0-alpha BLAKE3 proving key and Pilfflonk key in `ZISK_STARK_KEY` and `ZISK_SNARK_KEY`. `./scripts/run-prepared.sh` skips the download and build and uses `prebuilt/antseed-kbf-guest.elf`. The Moonshot side is described in `zktls/README.md`.
+`prebuilt/` holds the three ELFs that were proved (audit, reference, aggregation leaf); their program keys are pinned in `evm/verify.cjs`. The reference side is described in [`zktls/README.md`](zktls/README.md).
 
 Audit guest output (256 bytes):
 
@@ -74,8 +108,8 @@ Audit guest output (256 bytes):
 | `guest/` | Audit guest: seller signature checks and answer parsing |
 | `core/` | Scoring and verdict, shared by the guest and a native CLI |
 | `replay/` | Native replay using Antseed's code at commit `80d1019` |
-| `zktls/` | Moonshot recordings: notarize tool, verifier, batch guest, crypto patches |
-| `scripts/` | Fetch, pack, emulate, prove, tamper tests |
+| `zktls/` | Reference side: TLSNotary recording tool, verifier, guests (batch and aggregation leaf), fold rule, crypto patches |
+| `scripts/` | Fetch, pack, emulate, prove, score, tamper tests |
 | `evm/` | Local Solidity verifier test |
 | `prebuilt/` | The exact ELFs that were proved |
 | `evidence/`, `provenance/` | Proofs, recordings, logs and pinned hashes |

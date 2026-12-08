@@ -21,6 +21,7 @@ run_timed() {
 run_timed program-setup "$dev" program-setup -e "$elf" -k "$ZISK_STARK_KEY"
 root="$(grep -o 'Root hash: \[[0-9, ]*\]' out/program-setup.log)"
 node -e 'const w=process.argv[1].match(/\d+/g);if(w?.length!==4)throw Error("expected one 4-word program root");console.log("0x"+w.map(x=>BigInt(x).toString(16).padStart(16,"0")).join(""))' "$root" >out/program-vk.txt
+grep -q "auditVK = '$(cat out/program-vk.txt)'" evm/verify.cjs || { echo "Program key $(cat out/program-vk.txt) is not the pinned audit key in evm/verify.cjs." >&2; exit 1; }
 prove_flags=()
 if [[ ${ZISK_MINIMAL_MEMORY:-0} == 1 ]]; then prove_flags+=(--minimal-memory); fi
 run_timed leaf "$dev" prove "${prove_flags[@]}" -e "$elf" -i out/input.bin -k "$ZISK_STARK_KEY" -w "$ZISK_SNARK_KEY" -y -o out/leaf.bin "${args[@]}"

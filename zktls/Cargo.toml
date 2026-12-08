@@ -10,6 +10,7 @@ publish = false
 guest = ["dep:ziskos"]
 
 [dependencies]
+antseed-kbf-core = { path = "../core" }
 bincode = "=1.3.3"
 k256 = { version = "=0.13.4", features = ["ecdsa"] }
 ring = "=0.17.14"
@@ -40,4 +41,8 @@ k256 = { path = "patches/k256-0.13.4" }
 
 [[bin]]
 name = "crypto-selftest"
+required-features = ["guest"]
+
+[[bin]]
+name = "moonshot-leaf"
 required-features = ["guest"]
