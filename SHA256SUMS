@@ -101,8 +101,8 @@ b2d91f5e04b158219a5f2459949bb7baed8039943a2e0ef1df061fd2e2637568  ./scripts/evm.
 cb1444730bf7ef4904a1ed0cb0d03e75fad2c73fbd31d5155821a643f96e5d2d  ./scripts/negative.mjs
 eb949fb0a570f170b62b27fdba3be2b9fdb05173a7ef63706d9414545211b36f  ./scripts/pack-bound.mjs
 6a79f7bdec70ab03b80061bb15d3ac32050f40ac91b78a85c900c5d7ca550f75  ./scripts/pack.mjs
-cab04fef78b4fd8c27db1b88ee4405d61719f746f77f66baebefb2fb0b90ad90  ./scripts/prove-moonshot.sh
-4fc35ba20f6ddc425f72fb67d6f1b4b4fe7d5ffc086ff551a8a7fa7bdb0a82dc  ./scripts/prove.sh
+ac71fd0d64e094424eb2b921cf0ccc3a450d08bbb83c68fccd26535bce5fffd3  ./scripts/prove-moonshot.sh
+b09481fa3f0a73743fae2a7739eec3d71fcc6c7a57d8a340fab461b8a0f1fe3f  ./scripts/prove.sh
 b0db8a51d003121e07d8f4e4dce7318af2d15b7800254ad4e6b3025d9cd39f0c  ./scripts/prover-service.sh
 554eb407dd9947cb23f6da2add6a53f2eb9c1e156b04fb69e8ec430ab4dc47c9  ./scripts/replay.sh
 fb638736de0b811f16c6320cc1df9d9f68bb98fa65b52957ef311a46511325af  ./scripts/run-prepared.sh

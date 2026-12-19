@@ -30,37 +30,50 @@ pub const PASS1_REQUEST_LIST: [[u8; 32]; 24] = [
 pub const PUBLICS: usize = 29;
 
 pub fn run_leaf(input: &[u8]) -> Result<[u32; PUBLICS], &'static str> {
-    let mut rest = input.strip_prefix(b"ASLEAF02").ok_or("leaf domain mismatch")?;
+    let mut rest = input.strip_prefix(b"ASLEAF03").ok_or("leaf domain mismatch")?;
     let mut take = |n: usize| -> Result<&[u8], &'static str> {
         let (head, tail) = rest.split_at_checked(n).ok_or("truncated leaf")?;
         rest = tail;
         Ok(head)
     };
     let index = u32::from_le_bytes(take(4)?.try_into().unwrap());
+    let count = u32::from_le_bytes(take(4)?.try_into().unwrap());
     let prev: [u8; 32] = take(32)?.try_into().unwrap();
     let mut blob = || -> Result<&[u8], &'static str> {
         let len = u32::from_le_bytes(take(4)?.try_into().unwrap()) as usize;
         take(len)
     };
-    let (presentation, scoring, plan) = (blob()?, blob()?, blob()?);
+    if count == 0 {
+        return Err("empty leaf");
+    }
+    let presentations = (0..count).map(|_| blob()).collect::<Result<Vec<_>, _>>()?;
+    let (scoring, plan) = (blob()?, blob()?);
     if !rest.is_empty() {
         return Err("trailing leaf bytes");
     }
-    let journal = antseed_zktls_check::run_moonshot_local_policy(presentation)?;
-    if journal[128..160] != PASS1_REQUEST_LIST[index as usize % 24] {
-        return Err("request differs from the pinned request for this index");
-    }
-    let next: [u8; 32] = Sha256::new().chain_update(prev).chain_update(&journal).finalize().into();
     let mut key = antseed_zktls_check::reference::AnswerKey::new(scoring, plan)?;
-    key.fill(index as usize % 24, &antseed_zktls_check::reference::answers(&journal))?;
+    let (mut next, mut answers, mut notary) = (prev, 0u32, None);
+    for (k, presentation) in presentations.into_iter().enumerate() {
+        let job = (index as usize + k) % 24;
+        let journal = antseed_zktls_check::run_moonshot_local_policy(presentation)?;
+        if journal[128..160] != PASS1_REQUEST_LIST[job] {
+            return Err("request differs from the pinned request for this index");
+        }
+        if *notary.get_or_insert(journal[..32].to_vec()) != journal[..32] {
+            return Err("recordings in one leaf have different notaries");
+        }
+        next = Sha256::new().chain_update(next).chain_update(&journal).finalize().into();
+        answers += u32::from(journal[160]);
+        key.fill(job, &antseed_zktls_check::reference::answers(&journal))?;
+    }
     let score = key.score()?;
     let mut out = [0u32; PUBLICS];
     out[0] = index;
-    out[1] = index.checked_add(1).ok_or("index overflow")?;
+    out[1] = index.checked_add(count).ok_or("index overflow")?;
     words(&mut out[2..10], &prev);
     words(&mut out[10..18], &next);
-    out[18] = u32::from(journal[160]);
-    words(&mut out[19..27], &journal[..32]);
+    out[18] = answers;
+    words(&mut out[19..27], &notary.unwrap());
     words(&mut out[27..29], &score[240..248]);
     Ok(out)
 }
@@ -85,21 +98,24 @@ mod tests {
     fn leaf_chains_and_rejects_wrong_index() {
         const BATCH1: &[u8] = include_bytes!("../fixtures/moonshot-batch1.bin");
         let audit = frames(include_bytes!("../../out/input.bin"));
-        let frame = |index: u32, prev: [u8; 32]| {
-            let mut f = b"ASLEAF02".to_vec();
+        let frame = |index: u32, prev: [u8; 32], jobs: &[&[u8]]| {
+            let mut f = b"ASLEAF03".to_vec();
             f.extend_from_slice(&index.to_le_bytes());
+            f.extend_from_slice(&(jobs.len() as u32).to_le_bytes());
             f.extend_from_slice(&prev);
-            for blob in [BATCH1, &audit[0], &audit[2]] {
+            for blob in jobs.iter().copied().chain([&audit[0][..], &audit[2][..]]) {
                 f.extend_from_slice(&(blob.len() as u32).to_le_bytes());
                 f.extend_from_slice(blob);
             }
             f
         };
-        let out = run_leaf(&frame(0, [0; 32])).unwrap();
+        let out = run_leaf(&frame(0, [0; 32], &[BATCH1])).unwrap();
         assert_eq!((out[0], out[1], out[18], out[27], out[28]), (0, 1, 10, 0, 10));
-        assert_eq!(run_leaf(&frame(24, [0; 32])).unwrap()[10..18], out[10..18]);
-        assert_eq!(run_leaf(&frame(1, [0; 32])), Err("request differs from the pinned request for this index"));
-        assert_ne!(run_leaf(&frame(0, [1; 32])).unwrap()[10..18], out[10..18]);
+        assert_eq!(run_leaf(&frame(24, [0; 32], &[BATCH1])).unwrap()[10..18], out[10..18]);
+        assert_eq!(run_leaf(&frame(1, [0; 32], &[BATCH1])), Err("request differs from the pinned request for this index"));
+        assert_ne!(run_leaf(&frame(0, [1; 32], &[BATCH1])).unwrap()[10..18], out[10..18]);
+        assert_eq!(run_leaf(&frame(0, [0; 32], &[])), Err("empty leaf"));
+        assert_eq!(run_leaf(&frame(0, [0; 32], &[BATCH1, BATCH1])), Err("request differs from the pinned request for this index"));
     }
 
     fn frames(bytes: &[u8]) -> Vec<Vec<u8>> {

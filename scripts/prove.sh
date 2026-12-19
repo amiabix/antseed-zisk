@@ -24,6 +24,7 @@ node -e 'const w=process.argv[1].match(/\d+/g);if(w?.length!==4)throw Error("exp
 grep -q "auditVK = '$(cat out/program-vk.txt)'" evm/verify.cjs || { echo "Program key $(cat out/program-vk.txt) is not the pinned audit key in evm/verify.cjs." >&2; exit 1; }
 prove_flags=()
 if [[ ${ZISK_MINIMAL_MEMORY:-0} == 1 ]]; then prove_flags+=(--minimal-memory); fi
+if [[ "$(uname -sm)" == "Linux x86_64" ]]; then prove_flags+=(--asm --unlock-mapped-memory); fi
 run_timed leaf "$dev" prove "${prove_flags[@]}" -e "$elf" -i out/input.bin -k "$ZISK_STARK_KEY" -w "$ZISK_SNARK_KEY" -y -o out/leaf.bin "${args[@]}"
 run_timed wrap "$dev" wrap-proof -p out/leaf.bin -k "$ZISK_STARK_KEY" -w "$ZISK_SNARK_KEY" --pilfflonk -o out/wrapped.bin "${args[@]}"
 "$dev" export-solidity-calldata -p out/wrapped.bin -o out/solidity.json

@@ -14,6 +14,7 @@ args=()
 if [[ ${ZISK_GPU:-0} == 1 ]]; then args+=(--gpu); fi
 prove_flags=()
 if [[ ${ZISK_MINIMAL_MEMORY:-0} == 1 ]]; then prove_flags+=(--minimal-memory); fi
+if [[ "$(uname -sm)" == "Linux x86_64" ]]; then prove_flags+=(--asm --unlock-mapped-memory); fi
 run_timed() {
   local phase="$1" start end
   shift
